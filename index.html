@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IESCO</title>
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.25);
+      --glass-border: rgba(255, 255, 255, 0.4);
+      --shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+      --radius: 20px;
+      --blur: 16px;
+      --ios-blue: #007aff;
+      --ios-green: #34c759;
+      --ios-red: #ff3b30;
+      --ios-text-dark: #1c1c1e;
+      --ios-text-light: #f2f2f7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --glass-bg: rgba(30, 30, 30, 0.4);
+        --glass-border: rgba(255, 255, 255, 0.1);
+        --ios-text-dark: #f2f2f7;
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #dfe9f3, #ffffff);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      border-radius: var(--radius);
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .header {
+      text-align: center;
+      padding: 20px;
+      color: var(--ios-text-dark);
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .auto-save-indicator {
+      font-size: 13px;
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      background: rgba(0, 122, 255, 0.15);
+      color: var(--ios-blue);
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+
+    .table-container {
+      padding: 16px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+    }
+
+    th, td {
+      padding: 14px 10px;
+    }
+
+    th {
+      color: var(--ios-blue);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .fixed-cell {
+      font-size: 13px;
+      color: var(--ios-text-dark);
+      opacity: 0.8;
+    }
+
+    .input-cell input {
+      width: 100%;
+      padding: 10px;
+      font-size: 15px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .input-cell input:focus {
+      border-color: var(--ios-blue);
+      outline: none;
+      box-shadow: 0 0 8px rgba(0, 122, 255, 0.3);
+    }
+
+    .result-cell {
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ios-green);
+      background: rgba(52, 199, 89, 0.1);
+      border-radius: 12px;
+      padding: 12px 0;
+      transition: all 0.3s ease;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #6e6e73;
+      padding: 12px;
+      border-top: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .save-notification {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: var(--ios-green);
+      color: white;
+      padding: 10px 22px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .save-notification.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>IESCO</h1>
+      <div class="auto-save-indicator">Auto-saving…</div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <tr>
+          <th>SHAFQAT MEHMOOD</th>
+          <th>SHOUKAT MEHMOOD</th>
+          <th>ATIQ UR REHMAN</th>
+        </tr>
+        <tr>
+          <td class="fixed-cell">2145130312402</td>
+          <td class="fixed-cell">2145130312400</td>
+          <td class="fixed-cell">2145130312500</td>
+        </tr>
+        <tr>
+          <td class="input-cell"><input type="number" step="0.1" id="input1-row3" placeholder="0.0"></td>
+          <td class="input-cell"><input type="number" step="0.1" id="input2-row3" placeholder="0.0"></td>
+          <td class="input-cell"><input type="number" step="0.1" id="input3-row3" placeholder="0.0"></td>
+        </tr>
+        <tr>
+          <td class="input-cell"><input type="number" step="0.1" id="input1-row4" placeholder="0.0"></td>
+          <td class="input-cell"><input type="number" step="0.1" id="input2-row4" placeholder="0.0"></td>
+          <td class="input-cell"><input type="number" step="0.1" id="input3-row4" placeholder="0.0"></td>
+        </tr>
+        <tr>
+          <td class="result-cell" id="result1">0.0</td>
+          <td class="result-cell" id="result2">0.0</td>
+          <td class="result-cell" id="result3">0.0</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="footer">Data is automatically saved</div>
+  </div>
+
+  <div class="save-notification" id="saveNotification">Changes saved</div>
+
+  <script>
+    const inputs = {
+      row3: [
+        document.getElementById('input1-row3'),
+        document.getElementById('input2-row3'),
+        document.getElementById('input3-row3')
+      ],
+      row4: [
+        document.getElementById('input1-row4'),
+        document.getElementById('input2-row4'),
+        document.getElementById('input3-row4')
+      ]
+    };
+
+    const results = [
+      document.getElementById('result1'),
+      document.getElementById('result2'),
+      document.getElementById('result3')
+    ];
+
+    const saveNotification = document.getElementById('saveNotification');
+    const autoSaveIndicator = document.querySelector('.auto-save-indicator');
+
+    function calculateResults() {
+      for (let i = 0; i < 3; i++) {
+        const value3 = parseFloat(inputs.row3[i].value) || 0;
+        const value4 = parseFloat(inputs.row4[i].value) || 0;
+        const difference = (value4 - value3).toFixed(1);
+        results[i].textContent = difference;
+      }
+      autoSave();
+    }
+
+    function autoSave() {
+      const data = {
+        row3: inputs.row3.map(input => input.value),
+        row4: inputs.row4.map(input => input.value)
+      };
+      localStorage.setItem('IESCO_data', JSON.stringify(data));
+      autoSaveIndicator.textContent = "Saved just now";
+      setTimeout(() => autoSaveIndicator.textContent = "Auto-saving…", 2000);
+    }
+
+    function showSaveNotification() {
+      saveNotification.classList.add('show');
+      setTimeout(() => saveNotification.classList.remove('show'), 2000);
+    }
+
+    function loadData() {
+      const savedData = localStorage.getItem('IESCO_data');
+      if (savedData) {
+        const data = JSON.parse(savedData);
+        inputs.row3.forEach((input, i) => input.value = data.row3[i] || '');
+        inputs.row4.forEach((input, i) => input.value = data.row4[i] || '');
+        calculateResults();
+      }
+    }
+
+    function debounce(func, wait) {
+      let timeout;
+      return (...args) => {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func(...args), wait);
+      };
+    }
+
+    const debouncedCalculate = debounce(calculateResults, 200);
+
+    Object.values(inputs).forEach(row => {
+      row.forEach(input => {
+        input.addEventListener('input', debouncedCalculate);
+        input.addEventListener('blur', showSaveNotification);
+      });
+    });
+
+    window.addEventListener('beforeunload', autoSave);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        autoSave();
+        showSaveNotification();
+      }
+    });
+    window.addEventListener('load', loadData);
+  </script>
+</body>
+</html>
